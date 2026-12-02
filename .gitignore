@@ -1,0 +1,3 @@
+build/
+*.so
+mini_linker_demo
