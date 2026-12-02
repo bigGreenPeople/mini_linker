@@ -85,12 +85,12 @@ adb push (Join-Path $BuildDir "libdemo_relr.so") "$RemoteDir/" | Out-Null
 adb push (Join-Path $BuildDir "mini_linker_demo") "$RemoteDir/" | Out-Null
 adb shell "chmod +x $RemoteDir/mini_linker_demo"
 
-Write-Host "`n================ 测试 A：标准 libdemo.so ================" -ForegroundColor Green
-adb shell "cd $RemoteDir && ./mini_linker_demo ./libdemo.so"
+Write-Host "`n================ 测试 A：标准 libdemo.so（自写 mini_dlopen vs 系统 dlopen 对比） ================" -ForegroundColor Green
+adb shell "cd $RemoteDir && ./mini_linker_demo --compare ./libdemo.so"
 if ($LASTEXITCODE -ne 0) { throw "测试 A 运行失败" }
 
-Write-Host "`n================ 测试 B：DT_RELR 版 libdemo_relr.so ================" -ForegroundColor Green
-adb shell "cd $RemoteDir && ./mini_linker_demo ./libdemo_relr.so"
+Write-Host "`n================ 测试 B：DT_RELR 版 libdemo_relr.so（自写 mini_dlopen 无痕加载） ================" -ForegroundColor Green
+adb shell "cd $RemoteDir && ./mini_linker_demo --mini ./libdemo_relr.so"
 if ($LASTEXITCODE -ne 0) { throw "测试 B 运行失败" }
 
 if ($CleanDevice) {
